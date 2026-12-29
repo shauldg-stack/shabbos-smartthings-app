@@ -32,6 +32,10 @@ async function showTimes(geonameid) {
 $('city').addEventListener('change', e => showTimes(e.target.value));
 showTimes($('city').value);
 
+// Buttons with data-type preselect who the enquiry is for.
+document.querySelectorAll('[data-type]').forEach(a =>
+  a.addEventListener('click', () => { $('form').elements.type.value = a.dataset.type; }));
+
 // --- Contact form: report success only when the service confirms it ---
 $('form').addEventListener('submit', async e => {
   e.preventDefault();
@@ -50,7 +54,7 @@ $('form').addEventListener('submit', async e => {
     const res = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ ...data, access_key: WEB3FORMS_KEY, subject: `New consultation request: ${data.name}`, from_name: 'SmartShabbat website' })
+      body: JSON.stringify({ ...data, access_key: WEB3FORMS_KEY, subject: `New consultation request (${data.type}): ${data.name}`, from_name: 'SmartShabbat website' })
     });
     const out = await res.json();
     if (!res.ok || !out.success) throw new Error(out.message);

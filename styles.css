@@ -62,7 +62,7 @@ video{display:block;width:100%;max-height:75vh;margin-top:20px;background:#000;b
 .contact{display:grid;grid-template-columns:2fr 3fr;gap:40px}
 form{display:grid;gap:14px}
 label{font-weight:600;font-size:.92rem}
-input,textarea{display:block;width:100%;margin-top:4px;padding:11px 12px;border:1px solid #cbbfa9;border-radius:8px;font:400 1rem Inter,system-ui,sans-serif;background:#fff;color:var(--ink)}
+input,textarea,select{display:block;width:100%;margin-top:4px;padding:11px 12px;border:1px solid #cbbfa9;border-radius:8px;font:400 1rem Inter,system-ui,sans-serif;background:#fff;color:var(--ink)}
 .hp{display:none}
 #status.ok{color:#17603a;font-weight:600}
 #status.err{color:#9b2c1d;font-weight:600}

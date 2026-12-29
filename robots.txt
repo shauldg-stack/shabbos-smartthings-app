@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.smart-shabbat.com/sitemap.xml
